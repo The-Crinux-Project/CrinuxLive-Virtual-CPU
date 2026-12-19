@@ -1,0 +1,20 @@
+;   io0 is for 8-bit integers
+;   io3 is for send and reset
+
+START:
+    MOV r1, 0
+    MOV r2, 1
+    MOV r6, 10
+LOOP:
+    MLOAD io0, r1
+    MLOAD io3, 1
+    ADD r3, r1, r2
+    CPY r1, r2
+    CPY r2, r3
+    MOV r7, 1
+    SUB r6, r6, r7
+    CMP r6, 0
+    JZ DONE
+    JMP LOOP
+DONE:
+    END
